@@ -2000,11 +2000,11 @@ static void kbdAddEvent(rfbBool down, rfbKeySym keySym, rfbClientPtr cl) {
         else
             [gen otherConsumerUsageUp:kHIDUsage_Csmr_PlayOrPause];
         return;
-    case 0x1008ff97UL: // Map as Next Track (per user observation)
+    case 0x1008ff2cUL: // XF86Eject
         if (down)
-            [gen otherConsumerUsageDown:kHIDUsage_Csmr_ScanNextTrack];
+            [gen otherConsumerUsageDown:0x1AE]; // kHIDUsage_Csmr_ALKeyboardLayout
         else
-            [gen otherConsumerUsageUp:kHIDUsage_Csmr_ScanNextTrack];
+            [gen otherConsumerUsageUp:0x1AE];
         return;
     default:
         break;
